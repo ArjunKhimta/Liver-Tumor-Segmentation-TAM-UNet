@@ -9,8 +9,8 @@ from sklearn.preprocessing import label_binarize
 from tqdm import tqdm
 from torch.utils.data import DataLoader, Subset
 
-from dataset import LiverDataset
-from models.tam_unet import TAM_UNet
+from src.dataset import LiverDataset
+from src.models.tam_unet import TAM_UNet
 
 
 # ==============================

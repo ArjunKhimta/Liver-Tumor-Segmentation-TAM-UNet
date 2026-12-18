@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import sys
 
-# Usage: python view_nii.py path_to_file.nii
+# Usage: python scripts/view_nii.py path_to_file.nii
 
 file_path = sys.argv[1]
 
