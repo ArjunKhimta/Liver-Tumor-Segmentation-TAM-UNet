@@ -50,14 +50,14 @@ This project segments every CT slice into **three classes (background, liver and
 
 ```mermaid
 flowchart LR
-    X[CT slice<br/>1×256×256] --> E1[Enc 64] --> E2[Enc 128] --> E3[Enc 256] --> E4[Enc 512]
-    E4 --> B[Multi-scale bottleneck<br/>3×3 conv ‖ dilated 3×3 conv<br/>→ 1×1 fuse, 1024]
-    B --> D4[Dec 512] --> D3[Dec 256] --> D2[Dec 128] --> D1[Dec 64] --> Y[Main head<br/>3-class mask]
-    D3 --> A[Auxiliary tumour head<br/>1×1 conv, ×4 upsample]
-    E4 -. skip .-> D4
-    E3 -. skip .-> D3
-    E2 -. skip .-> D2
-    E1 -. skip .-> D1
+    X[CT slice<br/>1×256×256] --> E[Encoder<br/>64 → 128 → 256 → 512]
+    E --> B[Multi-scale bottleneck<br/>3×3 conv ‖ dilated 3×3 conv<br/>→ 1×1 fuse, 1024 ch]
+    B --> D1[Decoder stages<br/>512 → 256]
+    D1 --> D2[Decoder stages<br/>128 → 64]
+    D2 --> Y[Main head<br/>3-class mask]
+    D1 --> A[Auxiliary tumour head<br/>1×1 conv, ×4 upsample<br/>binary tumour map]
+    E -. skip connections .-> D1
+    E -. skip connections .-> D2
 ```
 
 TAM-U-Net keeps the U-Net encoder and decoder and changes two things:
