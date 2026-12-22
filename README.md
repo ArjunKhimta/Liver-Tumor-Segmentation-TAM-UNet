@@ -71,7 +71,9 @@ The total TAM-U-Net loss is `CombinedLoss(main) + 0.3 × BCE(aux)`.
 
 ## Results
 
-These are pixel-level metrics for the **tumour class**, computed by `src/evaluation/run_full_evaluation.py` over the preprocessed slice set:
+These are pixel-level metrics for the **tumour class**, computed by `src/evaluation/run_full_evaluation.py` over the full preprocessed slice set.
+
+That set includes the 80% of slices used for training, so expect lower scores on unseen patients. A held-out patient-level test is on the [roadmap](#roadmap).
 
 | Model | Precision | Recall | F1 | IoU | Dice |
 |---|:---:|:---:|:---:|:---:|:---:|
